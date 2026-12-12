@@ -10,7 +10,7 @@ public class GoldToken extends Token {
         this.amount = amount;
     }
 
-    public double getAmount() {
+    public double amount() {
         return amount;
     }
 }
