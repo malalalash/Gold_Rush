@@ -70,7 +70,7 @@ public class Board {
         for (int row = 0; row < size; row++) {
             for (int col = 0; col < size; col++) {
                 if (board[row][col] instanceof EmptyToken) {
-                    return new Coords(row, col);
+                    return new Coords(col, row);
                 }
             }
         }
