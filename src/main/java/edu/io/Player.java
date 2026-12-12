@@ -32,13 +32,12 @@ public class Player {
             throw new IllegalArgumentException("Amount of gold cannot be negative.");
         }
         if (amount > gold) {
-            gold = 0;
-        } else {
-            gold -= amount;
+            throw new IllegalArgumentException("Gold cannot go below 0");
         }
+        gold -= amount;
     }
 
-    public void interactwWithToken(Token t) {
+    public void interactWithToken(Token t) {
         if (t instanceof GoldToken goldToken) {
             gainGold(goldToken.amount());
         }
