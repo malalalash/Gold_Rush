@@ -14,7 +14,6 @@ public class Board {
     private final Token[][] board;
     private static final int DEFAULT_SIZE = 8;
     public final int size;
-    private final Random random = new Random();
 
     public Board() {
         this(DEFAULT_SIZE);
@@ -29,13 +28,12 @@ public class Board {
         clean();
     }
 
-    public int size() { return size; }
+    public int size() {return size;}
 
     public void clean() {
         for (int row = 0; row < size; row++) {
             for (int col = 0; col < size; col++) {
-                board[row][col] = new EmptyToken() {
-                };
+                board[row][col] = new EmptyToken();
             }
         }
     }
@@ -65,14 +63,23 @@ public class Board {
     }
 
     public Coords placeForPlayer() {
-        return new Coords(0,0);
-    };
-
-    public Coords getAvailableSquare() {
-        return placeForPlayer();
+        return getAvailableSquare();
     }
 
-    private void checkBounds(int col, int row){
+    ;
+
+    public Coords getAvailableSquare() {
+        for (int row = 0; row < size; row++) {
+            for (int col = 0; col < size; col++) {
+                if (board[row][col] instanceof EmptyToken) {
+                    return new Coords(row, col);
+                }
+            }
+        }
+        throw new IllegalStateException("No free square on the board");
+    }
+
+    private void checkBounds(int col, int row) {
         if (!isInside(col, row)) {
             throw new IllegalArgumentException("Pos (" + col + ", " + row + ") is out of bounds");
         }
