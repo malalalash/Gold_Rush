@@ -58,6 +58,11 @@ public class PlayerToken extends Token {
             throw new IllegalArgumentException("Move out of bounds");
         }
 
+        Token target = board.peekToken(targetCol, targetRow);
+        if (target instanceof GoldToken) {
+            player.gainGold(5);
+        }
+
         board.placeToken(col, row, new EmptyToken());
         col = targetCol;
         row = targetRow;
