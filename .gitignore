@@ -37,3 +37,7 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### 7z and rar ###
+*.7z
+*.rar
