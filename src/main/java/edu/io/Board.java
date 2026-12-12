@@ -21,7 +21,6 @@ public class Board {
     }
 
     public Board(int size) {
-
         if (size < 1) {
             throw new IllegalArgumentException("Please provide bigger size of the board!");
         }
@@ -39,6 +38,10 @@ public class Board {
                 };
             }
         }
+    }
+
+    public boolean isInside(int col, int row) {
+        return col >= 0 && col < size && row >= 0 && row < size;
     }
 
     public void display() {
@@ -65,5 +68,11 @@ public class Board {
 
     public Coords getAvailableSquare() {
         return placeForPlayer();
+    }
+
+    private void checkBounds(int col, int row){
+        if (!isInside(col, row)) {
+            throw new IllegalArgumentException("Pos (" + col +, " " + row + ") is out of bounds");
+        }
     }
 }
