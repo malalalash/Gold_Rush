@@ -23,7 +23,7 @@ public class Board {
     public Board(int size) {
 
         if (size < 1) {
-            throw new IllegalArgumentException("Proszę podać wymiar planszy większy niż 2!");
+            throw new IllegalArgumentException("Please provide bigger size of the board!");
         }
         this.size = size;
         this.board = new Token[size][size];
