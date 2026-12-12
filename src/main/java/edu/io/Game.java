@@ -21,9 +21,7 @@ public class Game {
     }
 
     public void join(Player player) {
-        Board.Coords coords = board.placeForPlayer();
-
-        PlayerToken token = new PlayerToken(board, coords.col(), coords.row());
+        PlayerToken token = new PlayerToken(player, board);
         player.assignToken(token);
         this.player = player;
     }
