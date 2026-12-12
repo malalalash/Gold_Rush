@@ -1,11 +1,13 @@
 package edu.io.token;
 
 import edu.io.Board;
+import edu.io.Player;
 
 public class PlayerToken extends Token {
     public enum Move {NONE, LEFT, RIGHT, UP, DOWN}
 
     private final Board board;
+    private final Player player;
     private int col;
     private int row;
 
@@ -18,7 +20,19 @@ public class PlayerToken extends Token {
         this.board = board;
         this.col = col;
         this.row = row;
+        this.player = null;
         board.placeToken(col, row, this);
+    }
+
+    public PlayerToken(Player player, Board board) {
+        super(Label.PLAYER_TOKEN_LABEL);
+        this.player = player;
+        this.board = board;
+        Board.Coords coords = board.getAvailableSquare();
+        this.col = coords.col();
+        this.row = coords.row();
+        board.placeToken(col, row, this);
+
     }
 
     public Board.Coords pos() {

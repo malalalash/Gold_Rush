@@ -6,6 +6,8 @@ import edu.io.token.Token;
 import java.util.Random;
 
 public class Board {
+
+
     public record Coords(int col, int row) {
     }
 
@@ -60,4 +62,8 @@ public class Board {
     public Coords placeForPlayer() {
         return new Coords(0,0);
     };
+
+    public Coords getAvailableSquare() {
+        return placeForPlayer();
+    }
 }
