@@ -14,12 +14,21 @@ public class Player {
         return token;
     }
 
-    public double getGold() { return gold; }
+    public double gold() {
+        return gold;
+    }
 
     public void gainGold(double amount) {
-        if (amount < 0 ) {
+        if (amount < 0) {
             throw new IllegalArgumentException("Amount of gold cannot be negative.");
         }
         gold += amount;
+    }
+
+    public void loseGold(double amount) {
+        if (amount < 0) {
+            throw new IllegalArgumentException("Amount of gold cannot be negative.");
+        }
+        gold -= amount;
     }
 }
