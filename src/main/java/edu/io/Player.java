@@ -15,4 +15,11 @@ public class Player {
     }
 
     public int getGold() { return gold; }
+
+    public void gainGold(int amount) {
+        if (amount < 0 ) {
+            throw new IllegalArgumentException("Amount of gold cannot be negative.");
+        }
+        gold += amount;
+    }
 }
