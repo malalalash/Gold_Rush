@@ -1,6 +1,8 @@
 package edu.io;
 
+import edu.io.token.GoldToken;
 import edu.io.token.PlayerToken;
+import edu.io.token.Token;
 
 public class Player {
     private PlayerToken token;
@@ -29,6 +31,16 @@ public class Player {
         if (amount < 0) {
             throw new IllegalArgumentException("Amount of gold cannot be negative.");
         }
-        gold -= amount;
+        if (amount > gold) {
+            gold = 0;
+        } else {
+            gold -= amount;
+        }
+    }
+
+    public void interactwWithToken(Token t) {
+        if (t instanceof GoldToken goldToken) {
+            gainGold(goldToken.amount());
+        }
     }
 }
