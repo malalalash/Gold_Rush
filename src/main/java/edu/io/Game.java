@@ -35,7 +35,7 @@ public class Game {
         }
         board.display();
 
-        System.out.println("w - up, s - down, a - left, d - right");
+        System.out.println("w - up, s - down, a - left, d - right, q - quit");
 
         Scanner scanner = new Scanner(System.in);
 
@@ -51,6 +51,9 @@ public class Game {
                 case "d" -> move = PlayerToken.Move.RIGHT;
                 case "s" -> move = PlayerToken.Move.DOWN;
                 case "w" -> move = PlayerToken.Move.UP;
+                case "q" -> {
+                    return;
+                }
                 default -> {
                     System.out.println("ILLEGAL MOVE");
                     continue;
@@ -62,6 +65,7 @@ public class Game {
             } catch (IllegalArgumentException e) {
                 System.out.println(e.getMessage());
             }
+            board.display();
         }
 
     }
