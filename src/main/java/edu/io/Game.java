@@ -24,14 +24,13 @@ public class Game {
         Board.Coords coords = board.placeForPlayer();
 
         PlayerToken token = new PlayerToken(board, coords.col(), coords.row());
-
         player.assignToken(token);
         this.player = player;
     }
 
     public void start() {
         if (player == null) {
-            throw new IllegalArgumentException("There must be player");
+            throw new IllegalStateException("There must be player");
         }
         board.display();
 
@@ -66,9 +65,11 @@ public class Game {
                 System.out.println(e.getMessage());
             }
             board.display();
+            System.out.println("Gold: " + player.gold());
         }
 
     }
+
     public Board getBoard() {
         return board;
     }

@@ -54,9 +54,12 @@ public class PlayerToken extends Token {
             case DOWN -> targetRow++;
         }
 
-        Token target = board.peekToken(targetCol, targetRow);
-        if (target instanceof GoldToken gold) {
-            player.gainGold(gold.amount());
+        if (!board.isInside(targetCol, targetRow)) {
+            throw new IllegalArgumentException("Move out of bounds");
+        }
+
+        if (player != null) {
+            player.interactWithToken(board.peekToken(targetCol, targetRow));
         }
 
         board.placeToken(col, row, new EmptyToken());

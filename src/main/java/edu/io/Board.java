@@ -28,7 +28,9 @@ public class Board {
         clean();
     }
 
-    public int size() { return size; }
+    public int size() {
+        return size;
+    }
 
     public void clean() {
         for (int row = 0; row < size; row++) {
