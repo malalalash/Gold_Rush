@@ -55,10 +55,12 @@ public class Board {
 
 
     public void placeToken(int col, int row, Token token) {
+        checkBounds(col, row);
         board[row][col] = token;
     }
 
     public Token peekToken(int col, int row) {
+        checkBounds(col, row);
         return board[row][col];
     }
 
@@ -72,7 +74,7 @@ public class Board {
 
     private void checkBounds(int col, int row){
         if (!isInside(col, row)) {
-            throw new IllegalArgumentException("Pos (" + col +, " " + row + ") is out of bounds");
+            throw new IllegalArgumentException("Pos (" + col + ", " + row + ") is out of bounds");
         }
     }
 }
